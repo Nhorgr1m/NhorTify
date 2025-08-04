@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NhorgTify - Enhanced Music Player</title>
+
+</head>
+<body>
+    <div class="container">
+        <!-- Header with hamburger menu -->
+        <div class="header">
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="logo">NhorgTify</div>
+            <div style="width: 47px;"></div> <!-- Spacer for centering logo -->
+        </div>
+
+        <!-- Sidebar overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="nav-item active" id="homeBtn">
+                <span>🏠</span>
+                <span>Home</span>
+            </div>
+            <div class="nav-item">
+                <span>🔍</span>
+                <span>Search</span>
+            </div>
+            <div class="nav-item">
+                <span>📚</span>
+                <span>Library</span>
+            </div>
+            <div class="nav-item">
+                <span>➕</span>
+                <span>Create playlist</span>
+            </div>
+            <div class="nav-item">
+                <span>❤️</span>
+                <span>Liked tracks</span>
+            </div>
+            <div class="nav-item" id="uploadMenuBtn">
+                <span>📤</span>
+                <span>Upload track</span>
+            </div>
+        </div>
+
+        <!-- Upload Section -->
+        <div id="upload-section" style="display: none;">
+            <div class="upload-section">
+                <h3>🎵 Загрузить новый трек</h3>
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <div class="file-input-group">
+                        <label class="custom-file-label" for="trackFile">🎵 Выбрать трек</label>
+                        <span id="trackFileName" class="file-name">Файл не выбран</span>
+                        <input type="file" name="trackFile" id="trackFile" hidden accept="audio/*" />
+                    </div>
+                    <input type="text" id="trackTitle" placeholder="Название трека" required>
+                    <input type="text" id="trackArtist" placeholder="Исполнитель" required>
+                    <div class="file-input-group">
+                        <label class="custom-file-label" for="trackCover">🖼️ Обложка</label>
+                        <span id="coverFileName" class="file-name">Файл не выбран</span>
+                        <input type="file" name="trackCover" id="trackCover" hidden accept="image/*" />
+                    </div>
+                    <button class="upload-btn" type="submit">✨ Загрузить трек</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <h2 class="section-title">🎼 Ваша музыка</h2>
+            <ul id="playlist"></ul>
+        </div>
+
+        <!-- Player Controls -->
+        <div class="player-controls">
+            <!-- Track Info -->
+            <div class="track-info">
+                <img id="cover" src="https://via.placeholder.com/70/8a2be2/white?text=♫" alt="Cover">
+                <div class="track-details">
+                    <h3 id="track-name">Выберите трек</h3>
+                    <p id="track-artist">Исполнитель</p>
+                </div>
+            </div>
+
+            <!-- Controls Center -->
+            <div class="controls-center">
+                <div class="control-buttons">
+                    <button class="control-btn" onclick="prev()">⏮</button>
+                    <button class="control-btn play-pause" id="playPauseBtn" onclick="togglePlayPause()">▶</button>
+                    <button class="control-btn" onclick="next()">⏭</button>
+                </div>
+                
+                <div class="progress-container">
+                    <span class="time" id="currentTime">0:00</span>
+                    <input type="range" id="progress" value="0" min="0" max="100" step="0.1">
+                    <span class="time" id="duration">0:00</span>
+                </div>
+            </div>
+
+            <!-- Volume Controls -->
+            <div class="volume-controls">
+                <button class="volume-btn" id="muteBtn" onclick="toggleMute()">🔊</button>
+                <input type="range" id="volume" min="0" max="1" step="0.01" value="1">
+            </div>
+        </div>
+    </div>
+
+    <audio id="player" src=""></audio>
+
+
+</body>
+<script src="renderer.js"></script>
+</html>
